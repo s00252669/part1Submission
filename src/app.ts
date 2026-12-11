@@ -38,9 +38,14 @@ app.use((req: Request, res: Response) => {
 
 // Error handler: catches malformed JSON in request bodies
 app.use((err: Error & { type?: string }, req: Request, res: Response, _next: NextFunction) => {
+  if (err instanceof AppError) {
+    res.status(err.statusCode).json({ message: err.message });
+    return; 
+
+  }
   if (err.type === 'entity.parse.failed') {
     res.status(400).json({ message: 'Malformed JSON in request body' });
-    return;
+    return; 
   }
   console.error(err);
   res.status(500).json({ message: 'Internal server error' });
