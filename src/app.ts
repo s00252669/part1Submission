@@ -1,14 +1,22 @@
 import express, { Request, Response, NextFunction } from 'express';
+import cookieParser  from 'cookie-parser';
 import swaggerUi from 'swagger-ui-express';
 import { logger } from './middleware/logger.middleware';
 import {swaggerSpec} from './config/swagger';
 import componentRoutes from './routes/component.routes';
+import  authRoutes  from './routes/auth.routes';
 import buildRoutes from './routes/build.routes';
 import cors from 'cors';
+import { env } from './config/env';
+import { AppError } from './utils/apperrors';
 
 export const app = express();
-app.use(cors());
+app.use(cors({
+  origin: env.corsOrigin,
+  credentials: true,
+}));
 app.use(express.json());
+app.use(cookieParser());  
 app.use(logger);
 
 app.get('/ping', (req: Request, res: Response) => {
@@ -19,7 +27,7 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.get('/openapi.json', (req: Request, res: Response) => {
   res.json(swaggerSpec);
 });
-
+app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/components', componentRoutes); 
 app.use('/api/v1/builds', buildRoutes);
 

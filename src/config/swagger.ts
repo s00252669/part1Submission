@@ -2,6 +2,7 @@ import swaggerJSDoc from 'swagger-jsdoc';
 import { z } from 'zod';
 import { componentBaseZSchema } from '../models/component.model';
 import { createBuildZSchema } from '../models/build.model';
+import { loginZSchema, registerZSchema } from '../models/user.model';
 
 const options: swaggerJSDoc.Options = {
     definition: {
@@ -18,11 +19,13 @@ const options: swaggerJSDoc.Options = {
         ],
         components: {
             securitySchemes: {
-                ApiKeyAuth: { type: 'apiKey', in: 'header', name: 'x-api-key' },
+                BearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },
             },
             schemas: {
                 ComponentInput: z.toJSONSchema(componentBaseZSchema, { target: 'openapi-3.0' }),
                 BuildInput: z.toJSONSchema(createBuildZSchema, { target: 'openapi-3.0' }),
+                RegisterInput: z.toJSONSchema(registerZSchema, { target: 'openapi-3.0' }),
+                LoginInput: z.toJSONSchema(loginZSchema, { target: 'openapi-3.0' }),
             },
         },
     },

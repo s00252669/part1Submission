@@ -79,7 +79,7 @@ export class ComponentController {
    *   post:
    *     summary: Create a component
    *     tags: [Components]
-   *     security: [{ ApiKeyAuth: [] }]
+   *     security: [{ BearerAuth: [] }]
    *     requestBody:
    *       required: true
    *       content:
@@ -88,7 +88,7 @@ export class ComponentController {
    *     responses:
    *       201: { description: Component created }
    *       400: { description: Validation failed }
-   *       401: { description: Missing or invalid API key }
+   *       401: { description: Missing or invalid token }
    */
   createComponent = async (req: Request, res: Response): Promise<void> => {
     try {
@@ -105,7 +105,7 @@ export class ComponentController {
    *   put:
    *     summary: Update a component (send only the fields that change)
    *     tags: [Components]
-   *     security: [{ ApiKeyAuth: [] }]
+   *     security: [{ BearerAuth: [] }]
    *     parameters:
    *       - { in: path, name: id, required: true, schema: { type: string } }
    *     requestBody:
@@ -116,7 +116,7 @@ export class ComponentController {
    *     responses:
    *       200: { description: Updated component }
    *       400: { description: Invalid id or validation failed }
-   *       401: { description: Missing or invalid API key }
+   *       401: { description: Missing or invalid token }
    *       404: { description: Component not found }
    */
   updateComponent = async (req: Request, res: Response): Promise<void> => {
@@ -143,13 +143,13 @@ export class ComponentController {
    *   delete:
    *     summary: Delete a component
    *     tags: [Components]
-   *     security: [{ ApiKeyAuth: [] }]
+   *     security: [{ BearerAuth: [] }]
    *     parameters:
    *       - { in: path, name: id, required: true, schema: { type: string } }
    *     responses:
    *       204: { description: Deleted }
    *       400: { description: Invalid id }
-   *       401: { description: Missing or invalid API key }
+   *       401: { description: Missing or invalid token }
    *       404: { description: Component not found }
    *       409: { description: Component is used in a build }
    */

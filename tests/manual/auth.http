@@ -1,0 +1,36 @@
+@baseUrl = http://localhost:3000/api/v1
+
+### Register user 1
+POST {{baseUrl}}/auth/register HTTP/1.1
+content-type: application/json
+
+{ "name": "Ben", "email": "ben@example.com", "password": "password123" }
+
+### Register user 2
+POST {{baseUrl}}/auth/register HTTP/1.1
+content-type: application/json
+
+{ "name": "Test User", "email": "test@example.com", "password": "password456" }
+
+### Register with an email that already exists (expect 409)
+POST {{baseUrl}}/auth/register HTTP/1.1
+content-type: application/json
+
+{ "name": "Ben Again", "email": "ben@example.com", "password": "password123" }
+
+### Login
+# @name login
+POST {{baseUrl}}/auth/login HTTP/1.1
+content-type: application/json
+
+{ "email": "ben@example.com", "password": "password123" }
+
+###
+@accessToken = {{login.response.body.token}}
+
+### Protected route with no token (expect 401)
+GET {{baseUrl}}/auth/me HTTP/1.1
+
+### Protected route with a valid token (expect 200)
+GET {{baseUrl}}/auth/me HTTP/1.1
+Authorization: Bearer {{accessToken}}

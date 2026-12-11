@@ -1,8 +1,9 @@
 import request from "supertest";
 import { app } from "../../src/app";
-import { env } from "../../src/config/env";
+import { AuthService } from "../../src/services/auth.service";
 
-const KEY = { "x-api-key": env.apiKey };
+const token = new AuthService().createToken({ sub: "6700000000000000000000bb", email: "test@example.com", name: "Test" });
+const KEY = { Authorization: `Bearer ${token}` };
 const testCpu = { name: "TEST CPU", type: "CPU", brand: "Test", price: 100, wattage: 65, socket: "AM5" };
 const unknownId = "6700000000000000000000aa";
 
